@@ -1,0 +1,42 @@
+{
+  "name": "enterprise-website",
+  "version": "1.0.0",
+  "description": "基于PRD文档构建的现代化企业官网，包含完整的导航系统、轮播图和用户认证功能。",
+  "main": "index.js",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "build": "npm run clean && npm run build:html && npm run build:css && npm run prebuild:js && npm run build:js && npm run build:assets",
+    "build:html": "html-minifier --input-dir . --output-dir dist --file-ext html --collapse-whitespace --remove-comments --minify-css true --minify-js true",
+    "build:css": "postcss css/*.css --dir dist/css --use autoprefixer cssnano",
+    "prebuild:js": "powershell -Command \"if (!(Test-Path dist/js)) { New-Item -ItemType Directory -Path dist/js }\"",
+    "build:js": "npx uglify-js js/*.js --output dist/js/main.min.js --compress --mangle",
+    "build:assets": "copyfiles -u 1 img/* dist/img && copyfiles -u 1 *.ico dist",
+    "clean": "rimraf dist",
+    "serve": "serve dist",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "企业官网",
+    "响应式",
+    "轮播图",
+    "用户认证"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "copyfiles": "^2.4.1",
+    "cssnano": "^7.1.1",
+    "html-minifier": "^4.0.0",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1",
+    "rimraf": "^6.0.1",
+    "serve": "^14.2.5",
+    "uglify-js": "^3.19.3"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
